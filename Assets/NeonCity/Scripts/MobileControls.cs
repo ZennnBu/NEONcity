@@ -13,8 +13,8 @@ public class MobileControls:MonoBehaviour {
    if(t.fingerId==finger){if(t.phase==TouchPhase.Moved||t.phase==TouchPhase.Stationary)current=t.position;if(t.phase==TouchPhase.Ended||t.phase==TouchPhase.Canceled)finger=-1;}
    if(t.position.x>Screen.width*.5f&&t.phase!=TouchPhase.Ended&&t.phase!=TouchPhase.Canceled){
     float nx=t.position.x/Screen.width, ny=t.position.y/Screen.height;
-    if(ny<.34f){if(nx>.84f)Gas=true;else if(nx>.68f)Brake=true;else if(t.phase==TouchPhase.Began)interact=true;}
-    else if(ny<.58f){if(nx>.78f&&t.phase==TouchPhase.Began)jump=true;else if(t.phase==TouchPhase.Began)interact=true;}
+    if(ny<.16f){if(nx>.84f)Gas=true;else if(nx>.68f)Brake=true;}
+    else if(ny<.34f){if(nx>.84f&&t.phase==TouchPhase.Began)jump=true;else if(t.phase==TouchPhase.Began)interact=true;}
     Steering=Mathf.Clamp((nx-.72f)*4f,-1f,1f);
    }
   }
