@@ -5,8 +5,8 @@ public class CityExpansionSystems : MonoBehaviour {
  void Start(){var p=GameObject.Find("PLAYER - VISIBLE");if(p)player=p.transform;BuildStreetDetails();BuildGarageDisplay();}
  void Update(){
   if(!player)return;
-  if(Input.GetKeyDown(KeyCode.H)){wanted=wanted==0?1:0;GameHUDAndSave.AddCash(0);}
-  if(Input.GetKeyDown(KeyCode.B)&&garage&&Vector3.Distance(player.position,garage.position)<9f)BuyGarageCar();
+  if(Input.GetKeyDown(KeyCode.H)||MobileControls.ConsumePolice()){wanted=wanted==0?1:0;}
+  MobileControls.CanBuyCar=garage&&Vector3.Distance(player.position,garage.position)<9f;if((Input.GetKeyDown(KeyCode.B)||MobileControls.ConsumeBuy())&&MobileControls.CanBuyCar)BuyGarageCar();
   if(wanted>0){patrolTimer-=Time.deltaTime;if(!police&&patrolTimer<=0)SpawnPatrol();if(police){Vector3 d=player.position-police.transform.position;d.y=0;police.transform.rotation=Quaternion.Slerp(police.transform.rotation,Quaternion.LookRotation(d),2.5f*Time.deltaTime);police.transform.position+=police.transform.forward*4.5f*Time.deltaTime;if(d.magnitude<5){wanted=0;Destroy(police);police=null;patrolTimer=12;}}}
   missionTimer+=Time.deltaTime;if(missionTimer>1.5f){missionTimer=0;if(Vector3.Distance(player.position,stops[task])<6){GameHUDAndSave.AddCash(250);task=(task+1)%stops.Length;}}
  }
@@ -17,6 +17,6 @@ public class CityExpansionSystems : MonoBehaviour {
   for(int i=-4;i<=4;i++){var lamp=GameObject.CreatePrimitive(PrimitiveType.Cylinder);lamp.name="Street Lamp";lamp.transform.position=new Vector3(11,3,i*22);lamp.transform.localScale=new Vector3(.12f,3,.12f);lamp.GetComponent<Renderer>().material.color=new Color(.15f,.15f,.17f);var bulb=GameObject.CreatePrimitive(PrimitiveType.Sphere);bulb.name="Lamp Glow";bulb.transform.position=new Vector3(11,6.1f,i*22);bulb.transform.localScale=Vector3.one*.35f;bulb.GetComponent<Renderer>().material.color=new Color(1,.78f,.38f);}
   for(int i=-3;i<=3;i++){var signal=GameObject.CreatePrimitive(PrimitiveType.Cube);signal.name="Traffic Signal";signal.transform.position=new Vector3(10,3,i*28+8);signal.transform.localScale=new Vector3(.35f,2,.35f);signal.GetComponent<Renderer>().material.color=new Color(.12f,.12f,.12f);var light=GameObject.CreatePrimitive(PrimitiveType.Sphere);light.name="Signal Light";light.transform.position=signal.transform.position+Vector3.up*.55f;light.transform.localScale=Vector3.one*.28f;light.GetComponent<Renderer>().material.color=(i%2==0)?Color.green:Color.red;}
  }
- void OnGUI(){if(!Application.isMobilePlatform)return;GUIStyle s=new GUIStyle(GUI.skin.box){fontSize=14,alignment=TextAnchor.MiddleCenter};s.normal.textColor=Color.white;GUI.Label(new Rect(18,112,220,26),"GARAGE: B | POLICE TEST: H",s);}
+ 
 }
 }
