@@ -10,7 +10,7 @@ public static class NeonCitySetup {
   if(!AssetDatabase.IsValidFolder("Assets/Scenes"))AssetDatabase.CreateFolder("Assets","Scenes");
   Scene scene=EditorSceneManager.NewScene(NewSceneSetup.DefaultGameObjects,NewSceneMode.Single);scene.name="NeonCity_Playable";
   Camera cam=Camera.main;cam.transform.position=new Vector3(0,3.5f,-7);cam.gameObject.AddComponent<ThirdPersonCamera>();
-  var world=new GameObject("NeonCity World");world.AddComponent<CityWorldBuilder>();
+  var world=new GameObject("NeonCity World");world.AddComponent<CityWorldBuilder>();world.AddComponent<CityAtmosphereBuilder>();
   var player=new GameObject("PLAYER - VISIBLE");player.transform.position=new Vector3(0,1.1f,-8);
   var cc=player.AddComponent<CharacterController>();cc.height=2;cc.radius=.34f;cc.center=Vector3.zero;
   var motor=player.AddComponent<PlayerMotor>();motor.CameraTransform=cam.transform;player.AddComponent<PlayerAnimation>();
