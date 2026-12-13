@@ -19,7 +19,7 @@ public static class NeonCitySetup {
   var cameraRig=cam.GetComponent<ThirdPersonCamera>();cameraRig.target=player.transform;
   var interaction=new GameObject("Vehicle Interaction").AddComponent<VehicleInteraction>();interaction.player=motor;interaction.cameraRig=cameraRig;interaction.car=car.GetComponent<ArcadeCarController>();
   new GameObject("Mobile Controls").AddComponent<MobileControls>();
-  var worldSystems=new GameObject("City Systems");worldSystems.AddComponent<TrafficAndPedestrians>();worldSystems.AddComponent<CashAndMissions>();var radar=worldSystems.AddComponent<DayNightAndRadar>();radar.player=player.transform;
+  var worldSystems=new GameObject("City Systems");worldSystems.AddComponent<TrafficAndPedestrians>();worldSystems.AddComponent<CashAndMissions>();var radar=worldSystems.AddComponent<DayNightAndRadar>();radar.player=player.transform;worldSystems.AddComponent<CityExpansionSystems>();
   var hud=new GameObject("Game HUD and Save").AddComponent<GameHUDAndSave>();hud.player=player.transform;hud.car=car.GetComponent<ArcadeCarController>();
   EditorBuildSettings.scenes=new[]{new EditorBuildSettingsScene("Assets/Scenes/NeonCity_Playable.unity",true)};
   EditorSceneManager.SaveScene(scene,"Assets/Scenes/NeonCity_Playable.unity");AssetDatabase.SaveAssets();Selection.activeGameObject=player;
