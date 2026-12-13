@@ -22,7 +22,7 @@ public static class NeonCitySetup {
   var hud=new GameObject("Game HUD and Save").AddComponent<GameHUDAndSave>();hud.player=player.transform;hud.car=car.GetComponent<ArcadeCarController>();
   EditorBuildSettings.scenes=new[]{new EditorBuildSettingsScene("Assets/Scenes/NeonCity_Playable.unity",true)};
   EditorSceneManager.SaveScene(scene,"Assets/Scenes/NeonCity_Playable.unity");AssetDatabase.SaveAssets();Selection.activeGameObject=player;
-  EditorUtility.DisplayDialog("NEON CITY","Playable demo scene created. Press Play. Player is built from visible 3D body parts until a final character model is added.","OK");
+  if(!Application.isBatchMode) EditorUtility.DisplayDialog("NEON CITY","Playable demo scene created. Press Play. Player is built from visible 3D body parts until a final character model is added.","OK");
  }
 }
 }
