@@ -3,7 +3,7 @@ using UnityEngine;
 namespace NeonCity {
  public class CityAtmosphereBuilder : MonoBehaviour {
   public bool buildOnStart = true;
-  void Start() { if (buildOnStart && transform.childCount == 0) Build(); }
+  void Start() { if (buildOnStart) Build(); }
 
   [ContextMenu("Build City Atmosphere")]
   public void Build() {
