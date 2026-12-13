@@ -25,6 +25,16 @@ public class PlayerMotor : MonoBehaviour {
   Part(PrimitiveType.Capsule,"Teal Varsity Jacket",new Vector3(0,0,0),new Vector3(.66f,.9f,.39f),jacket);
   Part(PrimitiveType.Capsule,"Ivory T Shirt",new Vector3(0,.02f,.195f),new Vector3(.34f,.65f,.035f),tee);
   Part(PrimitiveType.Cube,"Orange Jacket Zip",new Vector3(0,.05f,.235f),new Vector3(.025f,.72f,.018f),trim);
+  Part(PrimitiveType.Cube,"Varsity Hem Stripe",new Vector3(0,-.72f,.02f),new Vector3(.62f,.055f,.38f),tee);
+  Part(PrimitiveType.Cube,"Varsity Hem Orange Line",new Vector3(0,-.65f,.02f),new Vector3(.64f,.035f,.39f),trim);
+  Part(PrimitiveType.Cube,"Left Cuff",new Vector3(-.43f,-.43f,.015f),new Vector3(.22f,.12f,.23f),tee);
+  Part(PrimitiveType.Cube,"Right Cuff",new Vector3(.43f,-.43f,.015f),new Vector3(.22f,.12f,.23f),tee);
+  Part(PrimitiveType.Cube,"Left Sleeve Stripe",new Vector3(-.43f,.27f,.015f),new Vector3(.225f,.06f,.23f),trim);
+  Part(PrimitiveType.Cube,"Right Sleeve Stripe",new Vector3(.43f,.27f,.015f),new Vector3(.225f,.06f,.23f),trim);
+  Part(PrimitiveType.Cube,"NEON City Chest Patch",new Vector3(-.2f,.35f,.21f),new Vector3(.16f,.18f,.035f),trim);
+  Part(PrimitiveType.Cube,"Cargo Belt",new Vector3(0,-.31f,.015f),new Vector3(.48f,.08f,.29f),new Color(.055f,.065f,.08f));
+  Part(PrimitiveType.Cube,"Left Cargo Flap",new Vector3(-.29f,-.52f,.17f),new Vector3(.14f,.08f,.035f),sleeve);
+  Part(PrimitiveType.Cube,"Right Cargo Flap",new Vector3(.29f,-.52f,.17f),new Vector3(.14f,.08f,.035f),sleeve);
   Part(PrimitiveType.Sphere,"Head",new Vector3(0,1.05f,0),new Vector3(.34f,.36f,.34f),skin);
   Part(PrimitiveType.Sphere,"Curly Hair",new Vector3(0,1.22f,-.015f),new Vector3(.37f,.2f,.36f),new Color(.075f,.045f,.035f));
   Part(PrimitiveType.Cube,"Orange Cap Visor",new Vector3(0,1.19f,.2f),new Vector3(.38f,.045f,.22f),trim);
