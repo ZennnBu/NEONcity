@@ -3,66 +3,26 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using NeonCity;
-
-namespace NeonCity.Editor
-{
-    public static class NeonCitySetup
-    {
-        [MenuItem("Neon City/Generate Playable Demo Scene")]
-        public static void Generate()
-        {
-            if (!AssetDatabase.IsValidFolder("Assets/Scenes")) AssetDatabase.CreateFolder("Assets", "Scenes");
-            Scene scene = EditorSceneManager.NewScene(NewSceneSetup.DefaultGameObjects, NewSceneMode.Single);
-            scene.name = "NeonCity_Playable";
-            Camera camera = Camera.main;
-            camera.transform.position = new Vector3(0, 3.5f, -7f);
-            camera.clearFlags = CameraClearFlags.Skybox;
-
-            GameObject world = new GameObject("NeonCity World");
-            world.AddComponent<CityWorldBuilder>();
-
-            GameObject player = new GameObject("PLAYER - VISIBLE");
-            player.transform.position = new Vector3(0, 1.1f, -8f);
-            var cc = player.AddComponent<CharacterController>();
-            cc.height = 2f; cc.radius = 0.34f; cc.center = new Vector3(0, 0, 0);
-            player.AddComponent<PlayerMotor>();
-
-            GameObject car = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            car.name = "Starter Car";
-            car.transform.position = new Vector3(5f, 0.8f, -5f);
-            car.transform.localScale = new Vector3(2.1f, 1f, 4f);
-            car.GetComponent<Renderer>().material.color = new Color(0.72f, 0.08f, 0.12f);
-            var rb = car.AddComponent<Rigidbody>();
-            rb.mass = 1100f;
-            car.AddComponent<ArcadeCarController>();
-            var trigger = car.AddComponent<SphereCollider>();
-            trigger.isTrigger = true; trigger.radius = 3.4f;
-
-            var cameraRig = camera.gameObject.AddComponent<ThirdPersonCamera>();
-            cameraRig.Target = player.transform;
-            player.GetComponent<PlayerMotor>().CameraTransform = camera.transform;
-
-            GameObject interaction = new GameObject("Vehicle Interaction");
-            var vi = interaction.AddComponent<VehicleInteraction>();
-            vi.SetPlayer(player.GetComponent<PlayerMotor>());
-            vi.SetCamera(cameraRig);
-            vi.SetNearbyVehicle(car.GetComponent<ArcadeCarController>());
-
-            GameObject controls = new GameObject("Mobile Controls");
-            controls.AddComponent<MobileControls>();
-
-            GameObject hud = new GameObject("Game HUD and Save");
-            var gameHud = hud.AddComponent<GameHUDAndSave>();
-            var so = new SerializedObject(gameHud);
-            so.FindProperty("player").objectReferenceValue = player.transform;
-            so.FindProperty("car").objectReferenceValue = car.GetComponent<ArcadeCarController>();
-            so.ApplyModifiedPropertiesWithoutUndo();
-
-            EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene("Assets/Scenes/NeonCity_Playable.unity", true) };
-            EditorSceneManager.SaveScene(scene, "Assets/Scenes/NeonCity_Playable.unity");
-            AssetDatabase.SaveAssets();
-            Selection.activeGameObject = player;
-            EditorUtility.DisplayDialog("NEON CITY", "Playable demo scene created. Press Play to test. The player uses a clearly visible placeholder character until a custom model is imported.", "OK");
-        }
-    }
+namespace NeonCity.Editor {
+public static class NeonCitySetup {
+ [MenuItem("Neon City/Generate Playable Demo Scene")]
+ public static void Generate(){
+  if(!AssetDatabase.IsValidFolder("Assets/Scenes"))AssetDatabase.CreateFolder("Assets","Scenes");
+  Scene scene=EditorSceneManager.NewScene(NewSceneSetup.DefaultGameObjects,NewSceneMode.Single);scene.name="NeonCity_Playable";
+  Camera cam=Camera.main;cam.transform.position=new Vector3(0,3.5f,-7);cam.gameObject.AddComponent<ThirdPersonCamera>();
+  var world=new GameObject("NeonCity World");world.AddComponent<CityWorldBuilder>();
+  var player=new GameObject("PLAYER - VISIBLE");player.transform.position=new Vector3(0,1.1f,-8);
+  var cc=player.AddComponent<CharacterController>();cc.height=2;cc.radius=.34f;cc.center=Vector3.zero;
+  var motor=player.AddComponent<PlayerMotor>();motor.CameraTransform=cam.transform;
+  var car=GameObject.CreatePrimitive(PrimitiveType.Cube);car.name="Starter Car";car.transform.position=new Vector3(5,.8f,-5);car.transform.localScale=new Vector3(2.1f,1,4);car.GetComponent<Renderer>().material.color=new Color(.72f,.08f,.12f);
+  car.AddComponent<Rigidbody>();car.AddComponent<ArcadeCarController>();var trigger=car.AddComponent<SphereCollider>();trigger.isTrigger=true;trigger.radius=3.4f;
+  var cameraRig=cam.GetComponent<ThirdPersonCamera>();cameraRig.target=player.transform;
+  var interaction=new GameObject("Vehicle Interaction").AddComponent<VehicleInteraction>();interaction.player=motor;interaction.cameraRig=cameraRig;interaction.car=car.GetComponent<ArcadeCarController>();
+  new GameObject("Mobile Controls").AddComponent<MobileControls>();
+  var hud=new GameObject("Game HUD and Save").AddComponent<GameHUDAndSave>();hud.player=player.transform;hud.car=car.GetComponent<ArcadeCarController>();
+  EditorBuildSettings.scenes=new[]{new EditorBuildSettingsScene("Assets/Scenes/NeonCity_Playable.unity",true)};
+  EditorSceneManager.SaveScene(scene,"Assets/Scenes/NeonCity_Playable.unity");AssetDatabase.SaveAssets();Selection.activeGameObject=player;
+  EditorUtility.DisplayDialog("NEON CITY","Playable demo scene created. Press Play. Player is built from visible 3D body parts until a final character model is added.","OK");
+ }
+}
 }

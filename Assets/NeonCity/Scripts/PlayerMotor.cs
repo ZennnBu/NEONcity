@@ -1,84 +1,36 @@
 using UnityEngine;
-
-namespace NeonCity
-{
-    [RequireComponent(typeof(CharacterController))]
-    public class PlayerMotor : MonoBehaviour
-    {
-        [SerializeField] float walkSpeed = 3.8f;
-        [SerializeField] float runSpeed = 6.2f;
-        [SerializeField] float jumpHeight = 1.15f;
-        [SerializeField] float gravity = -22f;
-        [SerializeField] Transform cameraTransform;
-        CharacterController controller;
-        Vector3 verticalVelocity;
-        Animator animator;
-
-        public Transform CameraTransform { set => cameraTransform = value; }
-
-        void Awake()
-        {
-            controller = GetComponent<CharacterController>();
-            BuildVisiblePlaceholderIfNeeded();
-            animator = GetComponentInChildren<Animator>();
-        }
-
-        void Update()
-        {
-            if (VehicleInteraction.IsPlayerDriving) return;
-            Vector2 input = MobileControls.Move;
-            float x = input.x + Input.GetAxisRaw("Horizontal");
-            float y = input.y + Input.GetAxisRaw("Vertical");
-            Vector2 moveInput = Vector2.ClampMagnitude(new Vector2(x, y), 1f);
-            Transform cam = cameraTransform != null ? cameraTransform : Camera.main.transform;
-            Vector3 forward = Vector3.ProjectOnPlane(cam.forward, Vector3.up).normalized;
-            Vector3 right = Vector3.ProjectOnPlane(cam.right, Vector3.up).normalized;
-            Vector3 move = forward * moveInput.y + right * moveInput.x;
-
-            if (move.sqrMagnitude > 0.01f)
-            {
-                transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(move), 14f * Time.deltaTime);
-            }
-
-            bool running = Input.GetKey(KeyCode.LeftShift) || MobileControls.RunHeld;
-            controller.Move(move * (running ? runSpeed : walkSpeed) * Time.deltaTime);
-
-            if (controller.isGrounded && verticalVelocity.y < 0f) verticalVelocity.y = -2f;
-            if (controller.isGrounded && (Input.GetKeyDown(KeyCode.Space) || MobileControls.ConsumeJump()))
-                verticalVelocity.y = Mathf.Sqrt(jumpHeight * -2f * gravity);
-            verticalVelocity.y += gravity * Time.deltaTime;
-            controller.Move(verticalVelocity * Time.deltaTime);
-
-            if (animator != null)
-            {
-                animator.SetFloat("Speed", moveInput.magnitude * (running ? 1.6f : 1f));
-                animator.SetBool("Grounded", controller.isGrounded);
-            }
-        }
-
-        void BuildVisiblePlaceholderIfNeeded()
-        {
-            if (transform.childCount > 0) return;
-            CreatePart(PrimitiveType.Capsule, "Body", new Vector3(0, 0.02f, 0), new Vector3(0.62f, 0.88f, 0.36f), new Color(0.08f, 0.16f, 0.25f));
-            CreatePart(PrimitiveType.Sphere, "Head", new Vector3(0, 1.05f, 0), new Vector3(0.34f, 0.36f, 0.34f), new Color(0.72f, 0.48f, 0.32f));
-            CreatePart(PrimitiveType.Capsule, "LeftArm", new Vector3(-0.43f, 0.12f, 0), new Vector3(0.2f, 0.62f, 0.2f), new Color(0.12f, 0.22f, 0.32f));
-            CreatePart(PrimitiveType.Capsule, "RightArm", new Vector3(0.43f, 0.12f, 0), new Vector3(0.2f, 0.62f, 0.2f), new Color(0.12f, 0.22f, 0.32f));
-            CreatePart(PrimitiveType.Capsule, "LeftLeg", new Vector3(-0.17f, -0.62f, 0), new Vector3(0.23f, 0.68f, 0.25f), new Color(0.12f, 0.12f, 0.16f));
-            CreatePart(PrimitiveType.Capsule, "RightLeg", new Vector3(0.17f, -0.62f, 0), new Vector3(0.23f, 0.68f, 0.25f), new Color(0.12f, 0.12f, 0.16f));
-        }
-
-        void CreatePart(PrimitiveType type, string partName, Vector3 localPosition, Vector3 scale, Color color)
-        {
-            GameObject part = GameObject.CreatePrimitive(type);
-            part.name = partName;
-            part.transform.SetParent(transform, false);
-            part.transform.localPosition = localPosition;
-            part.transform.localScale = scale;
-            var collider = part.GetComponent<Collider>();
-            if (collider != null) Destroy(collider);
-            var renderer = part.GetComponent<Renderer>();
-            renderer.material = new Material(Shader.Find("Universal Render Pipeline/Lit") ?? Shader.Find("Standard"));
-            renderer.material.color = color;
-        }
-    }
+namespace NeonCity {
+[RequireComponent(typeof(CharacterController))]
+public class PlayerMotor : MonoBehaviour {
+ public float walkSpeed=3.8f, runSpeed=6.2f, jumpHeight=1.2f, gravity=-22f;
+ Transform cam; CharacterController cc; Vector3 fall;
+ public Transform CameraTransform { set { cam=value; } }
+ void Awake(){ cc=GetComponent<CharacterController>(); if(transform.childCount==0) BuildVisibleBody(); }
+ void Update(){
+  if(VehicleInteraction.IsPlayerDriving) return;
+  Vector2 m=MobileControls.Move; Vector2 input=Vector2.ClampMagnitude(new Vector2(m.x+Input.GetAxisRaw("Horizontal"),m.y+Input.GetAxisRaw("Vertical")),1);
+  Transform c=cam!=null?cam:Camera.main.transform;
+  Vector3 f=Vector3.ProjectOnPlane(c.forward,Vector3.up).normalized, r=Vector3.ProjectOnPlane(c.right,Vector3.up).normalized;
+  Vector3 d=f*input.y+r*input.x;
+  if(d.sqrMagnitude>.01f) transform.rotation=Quaternion.Slerp(transform.rotation,Quaternion.LookRotation(d),14*Time.deltaTime);
+  cc.Move(d*(Input.GetKey(KeyCode.LeftShift)||MobileControls.RunHeld?runSpeed:walkSpeed)*Time.deltaTime);
+  if(cc.isGrounded&&fall.y<0) fall.y=-2;
+  if(cc.isGrounded&&(Input.GetKeyDown(KeyCode.Space)||MobileControls.ConsumeJump())) fall.y=Mathf.Sqrt(jumpHeight*-2*gravity);
+  fall.y+=gravity*Time.deltaTime; cc.Move(fall*Time.deltaTime);
+ }
+ void BuildVisibleBody(){
+  Part(PrimitiveType.Capsule,"Body",new Vector3(0,0,0),new Vector3(.62f,.88f,.36f),new Color(.08f,.16f,.25f));
+  Part(PrimitiveType.Sphere,"Head",new Vector3(0,1.05f,0),new Vector3(.34f,.36f,.34f),new Color(.72f,.48f,.32f));
+  Part(PrimitiveType.Capsule,"LeftArm",new Vector3(-.43f,.12f,0),new Vector3(.2f,.62f,.2f),new Color(.12f,.22f,.32f));
+  Part(PrimitiveType.Capsule,"RightArm",new Vector3(.43f,.12f,0),new Vector3(.2f,.62f,.2f),new Color(.12f,.22f,.32f));
+  Part(PrimitiveType.Capsule,"LeftLeg",new Vector3(-.17f,-.62f,0),new Vector3(.23f,.68f,.25f),new Color(.12f,.12f,.16f));
+  Part(PrimitiveType.Capsule,"RightLeg",new Vector3(.17f,-.62f,0),new Vector3(.23f,.68f,.25f),new Color(.12f,.12f,.16f));
+ }
+ void Part(PrimitiveType t,string n,Vector3 p,Vector3 s,Color color){
+  var o=GameObject.CreatePrimitive(t); o.name=n; o.transform.SetParent(transform,false); o.transform.localPosition=p; o.transform.localScale=s;
+  var col=o.GetComponent<Collider>(); if(col) Destroy(col);
+  var sh=Shader.Find("Universal Render Pipeline/Lit"); if(sh==null) sh=Shader.Find("Standard");
+  var mat=new Material(sh); mat.color=color; o.GetComponent<Renderer>().material=mat;
+ }
+}
 }
