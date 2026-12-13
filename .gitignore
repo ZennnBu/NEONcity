@@ -1,13 +1,21 @@
-[Ll]ibrary/
-[Tt]emp/
-[Oo]bj/
-[Bb]uild/
-[Bb]uilds/
-[Ll]ogs/
-[Uu]ser[Ss]ettings/
-[Mm]emoryCaptures/
-.vs/
+# Godot
+.godot/
+.import/
+.export/
+export.cfg
+export_presets.cfg.tmp
+*.translation
+
+# Android / build output
+build/
+Build/
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# IDE / OS
 .idea/
-*.csproj
-*.sln
-*.user
+.vscode/
+.DS_Store
+Thumbs.db
