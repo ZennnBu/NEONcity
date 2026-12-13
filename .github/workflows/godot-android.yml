@@ -25,7 +25,7 @@ jobs:
           echo "ANDROID_HOME=/usr/local/lib/android/sdk" >> "$GITHUB_ENV"
           echo "ANDROID_SDK_ROOT=/usr/local/lib/android/sdk" >> "$GITHUB_ENV"
           yes | /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager --licenses
-          /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+          /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager --install "platform-tools" "platforms;android-35" "build-tools;35.0.0" "cmdline-tools;latest" "cmake;3.10.2.4988404" "ndk;28.1.13356709"
 
       - name: Download Godot 4.5.2 and export templates
         run: |
@@ -49,13 +49,22 @@ jobs:
           export/android/java_sdk_path = "$JAVA_HOME"
           EOF
 
+      - name: Create Android debug signing key
+        run: |
+          mkdir -p "$HOME/.android"
+          keytool -genkeypair -v -keystore "$HOME/.android/debug.keystore" -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+
       - name: Import project and export APK
         run: |
           GODOT_BIN=$(find "$HOME/godot" -maxdepth 1 -type f -name 'Godot*' | head -n 1)
           chmod +x "$GODOT_BIN"
           mkdir -p build
           "$GODOT_BIN" --headless --editor --path Godot --quit
-          "$GODOT_BIN" --headless --path Godot --export-debug "Android" "$GITHUB_WORKSPACE/build/NEONcity.apk"
+          export GODOT_ANDROID_KEYSTORE_DEBUG_PATH="$HOME/.android/debug.keystore"
+          export GODOT_ANDROID_KEYSTORE_DEBUG_USER="androiddebugkey"
+          export GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD="android"
+          "$GODOT_BIN" --headless --verbose --path Godot --export-debug "Android" "$GITHUB_WORKSPACE/build/NEONcity.apk"
+          test -s "$GITHUB_WORKSPACE/build/NEONcity.apk"
 
       - name: Upload Android APK
         uses: actions/upload-artifact@v4
