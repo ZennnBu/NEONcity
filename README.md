@@ -1,28 +1,32 @@
-# NEON CITY
-Unity 6.3 Android-first third-person open-world prototype with original 1990s coastal-city nostalgia.
+# NEONcity
 
-## Gameplay features
-- Visible player with movement, sprint, jump and procedural walk animation
-- Third-person follow camera and mobile touch controls
-- Procedural coastal city, roads, buildings, palms and ocean
-- Starter car with body, cabin, wheels, lights and arcade driving
-- Enter/exit vehicle interaction
-- Moving traffic cars and wandering pedestrian NPCs
-- Cash pickups and reward wallet
-- Checkpoint mission loop with cash rewards
-- Day/night lighting and fog
-- Mini-map radar for player and traffic
-- Expanded street props: lamps, traffic signals and garage landmark
-- Garage purchase: buy an additional coupe for $5,000 and enter it with F
-- Patrol pursuit prototype: press H to toggle a non-combat patrol chase; get close to the patrol to end it
-- Multiple nearby vehicles can now be entered and exited
-- HUD and local save
+**NEONcity is now a Godot-only project.** The previous Unity source and Unity build workflow have been removed.
 
-## Generate playable scene
-Open in Unity 6.3 (6000.3.28f1), wait for scripts to compile, then select **Neon City > Generate Playable Demo Scene** and press Play. The scene is saved at `Assets/Scenes/NeonCity_Playable.unity`.
+## Engine
+- Godot 4.5.2
+- GDScript
+- Android-first, 3D, GL Compatibility renderer
+- Android ARM64 export preset
 
-Desktop: WASD, Shift, Space, F (enter/exit), F5 (save), B (buy garage coupe near garage), H (patrol demo). Android: left touch area to move; right-side touch zones for actions and driving.
+## Current prototype foundation
+- Procedural coastal city blockout with roads, beach, ocean and hotel buildings
+- Original player character placeholder
+- Starter coupe placeholder with wheels
+- Third-person camera follow
+- On-screen touch controls for movement and basic driving
+- HUD and speed display
 
-Android builds require Android Build Support. GitHub Actions additionally requires Unity license secrets `UNITY_LICENSE`, `UNITY_EMAIL`, and `UNITY_PASSWORD`.
+## Open the project
+Open the `Godot/` folder in Godot 4.5.2. The main scene is `res://scenes/main.tscn`.
 
-This is a playable prototype, not a finished commercial game. High-quality final assets, polished animations, story missions, audio and device optimization remain future work.
+## Android APK
+GitHub Actions workflow: **NEONcity Godot Android APK**.
+
+1. Open the **Actions** tab.
+2. Select **NEONcity Godot Android APK**.
+3. Tap **Run workflow** (or push a change under `Godot/`).
+4. When the run completes, open it and download the `NEONcity-Android-APK` artifact.
+
+The workflow downloads Godot 4.5.2 and its export templates, installs Android SDK components, exports a debug ARM64 APK, and uploads it as an artifact. No Unity license or Unity secrets are needed.
+
+This is an early prototype foundation, not a finished open-world game. Vehicle physics, polished animation, missions, traffic AI, audio, and device testing still need development.
